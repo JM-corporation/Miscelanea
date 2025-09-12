@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Miscelánea Martínez | Tanquián de Escobedo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        /* Estilos personalizados y animaciones */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #0a0a1a;
+            color: #e0e0e0;
+        }
+
+        .font-orbitron {
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        /* --- Animación de Precarga --- */
+        #preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #0a0a1a;
+            z-index: 10000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.8s ease-in-out, visibility 0.8s ease-in-out;
+        }
+
+        .loader-cube {
+            width: 50px;
+            height: 50px;
+            transform-style: preserve-3d;
+            transform: rotateX(-35deg) rotateY(45deg);
+            animation: spin 3s infinite linear;
+        }
+
+        .cube-face {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            border: 2px solid #00d9ff;
+            background: rgba(0, 217, 255, 0.1);
+            box-shadow: 0 0 15px rgba(0, 217, 255, 0.5);
+        }
+
+        .front  { transform: translateZ(25px); }
+        .back   { transform: translateZ(-25px) rotateY(180deg); }
+        .right  { transform: rotateY(90deg) translateZ(25px); }
+        .left   { transform: rotateY(-90deg) translateZ(25px); }
+        .top    { transform: rotateX(90deg) translateZ(25px); }
+        .bottom { transform: rotateX(-90deg) translateZ(25px); }
+
+        @keyframes spin {
+            from { transform: rotateX(-35deg) rotateY(45deg) rotateZ(0deg); }
+            to   { transform: rotateX(-35deg) rotateY(45deg) rotateZ(360deg); }
+        }
+
+        #preloader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        /* --- Lienzo de Partículas --- */
+        #particle-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        /* --- Animación de Texto del Hero --- */
+        .hero-title span {
+            opacity: 0;
+            transform: translateY(30px) scale(0.9);
+            animation: reveal-char 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+        }
+        
+        @keyframes reveal-char {
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        
+        /* --- Animación de Scroll --- */
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .reveal-on-scroll.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Estilos adicionales --- */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .glass-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 0 25px rgba(0, 217, 255, 0.3);
+        }
+        .neon-text {
+            text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 15px #00d9ff, 0 0 20px #00d9ff, 0 0 25px #00d9ff;
+        }
+        .btn-neon {
+            border: 2px solid #00d9ff;
+            color: #00d9ff;
+            text-shadow: 0 0 5px #00d9ff;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 10px rgba(0, 217, 255, 0.5);
+        }
+        .btn-neon:hover {
+            background: #00d9ff;
+            color: #0a0a1a;
+            box-shadow: 0 0 20px #00d9ff, 0 0 30px #00d9ff;
+            text-shadow: none;
+        }
+
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="loader-cube">
+            <div class="cube-face front"></div>
+            <div class="cube-face back"></div>
+            <div class="cube-face right"></div>
+            <div class="cube-face left"></div>
+            <div class="cube-face top"></div>
+            <div class="cube-face bottom"></div>
+        </div>
+    </div>
+    
+    <!-- Contenido Principal -->
+    <div id="main-content" class="invisible">
+
+        <!-- Header -->
+        <header class="fixed top-0 left-0 w-full z-50 transition-all duration-300" id="header">
+            <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+                <a href="#" class="font-orbitron text-2xl font-bold text-white tracking-widest">M.M.</a>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#inicio" class="text-gray-300 hover:text-white transition">Inicio</a>
+                    <a href="#productos" class="text-gray-300 hover:text-white transition">Productos</a>
+                    <a href="#ubicacion" class="text-gray-300 hover:text-white transition">Ubicación</a>
+                    <a href="#contacto" class="text-gray-300 hover:text-white transition">Contacto</a>
+                </div>
+                <button id="mobile-menu-button" class="md:hidden text-white focus:outline-none">
+                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </nav>
+            <!-- Menú Móvil -->
+            <div id="mobile-menu" class="hidden md:hidden bg-black/50 backdrop-blur-lg">
+                <a href="#inicio" class="block text-center py-3 px-4 text-sm text-gray-200 hover:bg-gray-800">Inicio</a>
+                <a href="#productos" class="block text-center py-3 px-4 text-sm text-gray-200 hover:bg-gray-800">Productos</a>
+                <a href="#ubicacion" class="block text-center py-3 px-4 text-sm text-gray-200 hover:bg-gray-800">Ubicación</a>
+                <a href="#contacto" class="block text-center py-3 px-4 text-sm text-gray-200 hover:bg-gray-800">Contacto</a>
+            </div>
+        </header>
+
+        <!-- Sección de Inicio (Hero) -->
+        <section id="inicio" class="relative h-screen flex items-center justify-center text-center overflow-hidden">
+            <canvas id="particle-canvas"></canvas>
+            <div class="relative z-10 p-4">
+                <h1 class="hero-title font-orbitron text-5xl md:text-8xl font-bold text-white uppercase tracking-wider neon-text">
+                    Miscelánea Martínez
+                </h1>
+                <p class="hero-subtitle text-lg md:text-2xl mt-6 text-gray-300 max-w-2xl mx-auto opacity-0" style="animation: fade-in-up 1s ease-out 1s forwards;">
+                    Tu tienda de confianza, a la vuelta de la esquina.
+                </p>
+                <a href="#productos" class="btn-neon inline-block mt-10 py-3 px-8 rounded-full uppercase tracking-widest font-semibold opacity-0" style="animation: fade-in-up 1s ease-out 1.5s forwards;">
+                    Ver Productos
+                </a>
+            </div>
+        </section>
+
+        <!-- Sección de Productos -->
+        <section id="productos" class="py-20 md:py-32">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16 reveal-on-scroll">
+                    <h2 class="font-orbitron text-4xl md:text-5xl font-bold text-white">Lo que necesitas, cuando lo necesitas</h2>
+                    <p class="mt-4 text-gray-400 max-w-2xl mx-auto">
+                        Ofrecemos una amplia variedad de productos para tu día a día. Calidad y buen servicio garantizados.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Tarjeta de Producto 1 -->
+                    <div class="glass-card rounded-xl p-8 text-center reveal-on-scroll" style="transition-delay: 100ms;">
+                        <div class="text-5xl text-cyan-400 mb-4">🛒</div>
+                        <h3 class="text-xl font-semibold mb-2 text-white">Abarrotes</h3>
+                        <p class="text-gray-400">Todo para tu despensa, desde enlatados hasta granos y semillas.</p>
+                    </div>
+                    <!-- Tarjeta de Producto 2 -->
+                    <div class="glass-card rounded-xl p-8 text-center reveal-on-scroll" style="transition-delay: 200ms;">
+                        <div class="text-5xl text-cyan-400 mb-4">🥤</div>
+                        <h3 class="text-xl font-semibold mb-2 text-white">Bebidas</h3>
+                        <p class="text-gray-400">Refrescos, jugos, aguas y todo para calmar tu sed.</p>
+                    </div>
+                    <!-- Tarjeta de Producto 3 -->
+                    <div class="glass-card rounded-xl p-8 text-center reveal-on-scroll" style="transition-delay: 300ms;">
+                        <div class="text-5xl text-cyan-400 mb-4">🥨</div>
+                        <h3 class="text-xl font-semibold mb-2 text-white">Botanas</h3>
+                        <p class="text-gray-400">La mejor selección de papitas, dulces y antojos para disfrutar.</p>
+                    </div>
+                    <!-- Tarjeta de Producto 4 -->
+                    <div class="glass-card rounded-xl p-8 text-center reveal-on-scroll" style="transition-delay: 400ms;">
+                        <div class="text-5xl text-cyan-400 mb-4">🧀</div>
+                        <h3 class="text-xl font-semibold mb-2 text-white">Lácteos y más</h3>
+                        <p class="text-gray-400">Leche, queso, jamón y productos frescos de alta calidad.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de Ubicación -->
+        <section id="ubicacion" class="py-20 md:py-32 bg-black/20">
+            <div class="container mx-auto px-6">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div class="reveal-on-scroll">
+                        <h2 class="font-orbitron text-4xl md:text-5xl font-bold text-white">Encuéntranos Fácilmente</h2>
+                        <p class="mt-6 text-gray-400 text-lg">
+                            Estamos en el corazón de la comunidad, listos para atenderte.
+                        </p>
+                        <div class="mt-8 p-6 glass-card rounded-lg">
+                             <p class="text-cyan-400 font-semibold">Dirección:</p>
+                             <p class="text-xl text-white">1° de Mayo esq. con Niños Héroes, Ejido La Sagrada Familia, Tanquián de Escobedo, San Luis Potosí.</p>
+                        </div>
+                    </div>
+                    <div class="reveal-on-scroll" style="transition-delay: 200ms;">
+                        <div class="rounded-xl overflow-hidden shadow-2xl shadow-cyan-500/10 border-2 border-cyan-500/20">
+                           <iframe 
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14902.946111861788!2d-98.6369288686259!3d21.966953049071077!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d6b412b1d31d75%3A0x8673327d5e4685de!2sTanqui%C3%A1n%20de%20Escobedo%2C%20S.L.P.!5e0!3m2!1ses-419!2smx!4v1663456789123!5m2!1ses-419!2smx"
+                                width="100%" 
+                                height="450" 
+                                style="border:0;" 
+                                allowfullscreen="" 
+                                loading="lazy" 
+                                referrerpolicy="no-referrer-when-downgrade">
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de Contacto -->
+        <section id="contacto" class="py-20 md:py-32">
+             <div class="container mx-auto px-6 text-center">
+                <div class="reveal-on-scroll">
+                    <h2 class="font-orbitron text-4xl md:text-5xl font-bold text-white">¡Visítanos!</h2>
+                    <p class="mt-4 text-gray-400 max-w-2xl mx-auto">
+                        Tu opinión es importante para nosotros. ¡Te esperamos con el mejor servicio y una sonrisa!
+                    </p>
+                     <p class="mt-8 text-2xl text-white font-semibold">
+                        Horario: Lunes a Domingo de 8:00 AM a 8:00 PM
+                    </p>
+                </div>
+             </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="bg-black/30 py-8">
+            <div class="container mx-auto px-6 text-center text-gray-500">
+                <p>&copy; <span id="year"></span> Miscelánea Martínez. Todos los derechos reservados.</p>
+                <p class="text-sm mt-2">Diseño web con un toque de otro mundo.</p>
+            </div>
+        </footer>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // --- Lógica del Preloader ---
+            const preloader = document.getElementById('preloader');
+            const mainContent = document.getElementById('main-content');
+            window.addEventListener('load', () => {
+                setTimeout(() => {
+                    preloader.classList.add('hidden');
+                    mainContent.classList.remove('invisible');
+                    
+                    // --- Animación de Texto del Título ---
+                    const title = document.querySelector('.hero-title');
+                    const text = title.textContent.trim();
+                    title.textContent = '';
+                    text.split('').forEach((char, index) => {
+                        const span = document.createElement('span');
+                        span.textContent = char === ' ' ? '\u00A0' : char; // Handle spaces
+                        span.style.animationDelay = `${index * 0.05}s`;
+                        title.appendChild(span);
+                    });
+
+                }, 500); // Mínimo tiempo de espera para apreciar la animación
+            });
+
+            // --- Animación de Scroll ---
+            const scrollElements = document.querySelectorAll('.reveal-on-scroll');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+            scrollElements.forEach(el => observer.observe(el));
+            
+            // --- Partículas del fondo ---
+            const canvas = document.getElementById('particle-canvas');
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            resizeCanvas();
+
+            class Particle {
+                constructor(x, y, size, speedX, speedY, color) {
+                    this.x = x;
+                    this.y = y;
+                    this.size = size;
+                    this.speedX = speedX;
+                    this.speedY = speedY;
+                    this.color = color;
+                }
+                update() {
+                    this.x += this.speedX;
+                    this.y += this.speedY;
+
+                    if (this.size > 0.1) this.size -= 0.01;
+                }
+                draw() {
+                    ctx.fillStyle = this.color;
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+            
+            function initParticles() {
+                particles = [];
+                let numberOfParticles = (canvas.width * canvas.height) / 9000;
+                for (let i = 0; i < numberOfParticles; i++) {
+                    let size = Math.random() * 1.5 + 0.5;
+                    let x = Math.random() * canvas.width;
+                    let y = Math.random() * canvas.height;
+                    let speedX = (Math.random() * 0.4) - 0.2;
+                    let speedY = (Math.random() * 0.4) - 0.2;
+                    let color = 'rgba(0, 217, 255, 0.8)';
+                    particles.push(new Particle(x, y, size, speedX, speedY, color));
+                }
+            }
+
+            function animateParticles() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (let i = 0; i < particles.length; i++) {
+                    particles[i].update();
+                    particles[i].draw();
+
+                    if (particles[i].size <= 0.1) {
+                         particles.splice(i, 1);
+                         i--;
+                         let size = Math.random() * 1.5 + 0.5;
+                         let x = Math.random() * canvas.width;
+                         let y = Math.random() * canvas.height;
+                         let speedX = (Math.random() * 0.4) - 0.2;
+                         let speedY = (Math.random() * 0.4) - 0.2;
+                         particles.push(new Particle(x, y, size, speedX, speedY, 'rgba(0, 217, 255, 0.8)'));
+                    }
+                }
+                requestAnimationFrame(animateParticles);
+            }
+
+            initParticles();
+            animateParticles();
+            
+            window.addEventListener('resize', () => {
+                resizeCanvas();
+                initParticles();
+            });
+
+            // --- Lógica del Header que cambia de color al hacer scroll ---
+            const header = document.getElementById('header');
+            window.addEventListener('scroll', () => {
+                if(window.scrollY > 50) {
+                    header.style.backgroundColor = 'rgba(10, 10, 26, 0.8)';
+                    header.style.backdropFilter = 'blur(10px)';
+                } else {
+                    header.style.backgroundColor = 'transparent';
+                    header.style.backdropFilter = 'none';
+                }
+            });
+
+            // --- Lógica del Menú Móvil ---
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            
+            // --- Actualizar año en el footer ---
+            document.getElementById('year').textContent = new Date().getFullYear();
+
+        });
+
+        // Estilos para la animación de fade-in
+        const style = document.createElement('style');
+        style.innerHTML = `
+            @keyframes fade-in-up {
+                from {
+                    opacity: 0;
+                    transform: translateY(20px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+    </script>
+</body>
+</html>
+
